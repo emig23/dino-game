@@ -6,7 +6,7 @@ import debug as debug
 class Game:
     def __init__(self): 
         pygame.init()
-        self.screen = pygame.display.set_mode((WIDTH,HEIGHT))
+        self.screen = pygame.display.set_mode((0, 0), pygame.FULLSCREEN)
         pygame.display.set_caption('Dino Game')
         self.clock = pygame.time.Clock()
         self.dinosaur = Dinosaur(self)
@@ -18,9 +18,12 @@ class Game:
                     pygame.quit()
                     sys.exit()
 
-                # Key down events
-                elif event.type == pygame.KEYDOWN:
-                    if event.key == pygame.K_d:
+                # Keydown events
+                if event.type == pygame.KEYDOWN:
+                    if event.key == pygame.K_q:
+                        pygame.quit()
+                        sys.exit()
+                    elif event.key == pygame.K_d:
                         self.dinosaur.moving_right = True
                     elif event.key == pygame.K_a:
                         self.dinosaur.moving_left = True
