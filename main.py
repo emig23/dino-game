@@ -1,12 +1,14 @@
 import pygame, sys
 from settings import *
+from characterDino import *
 
 class Game:
     def __init__(self): 
-
         pygame.init()
         self.screen = pygame.display.set_mode((WIDTH,HEIGHT))
         self.clock = pygame.time.Clock()
+
+        self.dinosaur = Dinosaur(self)
 
     def run(self):
         while True:
@@ -16,6 +18,8 @@ class Game:
                     sys.exit()
 
             self.screen.fill('black')
+            self.dinosaur.blitme()
+            
             pygame.display.update()
             self.clock.tick(FPS)
 
