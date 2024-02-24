@@ -1,6 +1,7 @@
 import pygame, sys
 from settings import *
 from characterDino import *
+import debug as debug
 
 class Game:
     def __init__(self): 
