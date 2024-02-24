@@ -5,7 +5,7 @@ class Dinosaur:
         self.screen = dino_game.screen
         self.screen_rect = dino_game.screen.get_rect()
 
-        self.image = pygame.image.load('images/Testing Block.png')
+        self.image = pygame.image.load('images/pixil-frame-0.png')
         self.rect = self.image.get_rect()
         self.rect.center = self.screen_rect.center
 
