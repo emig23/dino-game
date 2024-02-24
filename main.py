@@ -9,7 +9,6 @@ class Game:
         self.screen = pygame.display.set_mode((WIDTH,HEIGHT))
         pygame.display.set_caption('Dino Game')
         self.clock = pygame.time.Clock()
-
         self.dinosaur = Dinosaur(self)
 
     def run(self):
@@ -18,16 +17,42 @@ class Game:
                 if event.type == pygame.QUIT:
                     pygame.quit()
                     sys.exit()
+
+                # Key down events
                 elif event.type == pygame.KEYDOWN:
                     if event.key == pygame.K_d:
-                        self.dinosaur.move_right()
-                    elif event.key == pygame.K_a:
-                        self.dinosaur.move_left()
-                    elif event.key == pygame.K_w:
-                        self.dinosaur.move_up()
-                    elif event.key == pygame.K_s:
-                        self.dinosaur.move_down()
+                        self.dinosaur.moving_right = True
 
+                if event.type == pygame.KEYDOWN:
+                    if event.key == pygame.K_a:
+                        self.dinosaur.moving_left = True
+
+                if event.type == pygame.KEYDOWN:
+                    if event.key == pygame.K_w:
+                        self.dinosaur.moving_up = True
+
+                if event.type == pygame.KEYDOWN:
+                    if event.key == pygame.K_s:
+                        self.dinosaur.moving_down = True
+
+                # Keyup events
+                if event.type == pygame.KEYUP:
+                    if event.key == pygame.K_d:
+                        self.dinosaur.moving_right = False
+
+                if event.type == pygame.KEYUP:
+                    if event.type == pygame.K_a:
+                        self.dinosaur.moving_left = False
+
+                if event.type == pygame.KEYUP:
+                    if event.type == pygame.K_w:
+                        self.dinosaur.moving_up = False
+                    
+                if event.type == pygame.KEYUP:
+                    if event.type == pygame.K_s:
+                        self.dinosaur.moving_down = False
+
+            self.dinosaur.movement()
             self.screen.fill('red')
             self.dinosaur.blitme()
             
