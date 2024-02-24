@@ -7,6 +7,7 @@ class Game:
     def __init__(self): 
         pygame.init()
         self.screen = pygame.display.set_mode((WIDTH,HEIGHT))
+        pygame.display.set_caption('Dino Game')
         self.clock = pygame.time.Clock()
 
         self.dinosaur = Dinosaur(self)
@@ -27,16 +28,3 @@ class Game:
 if __name__ == '__main__':
         game = Game()
         game.run()
-
-
-#background_colour = (234, 212, 252) 
-#screen = pygame.display.set_mode((300, 300)) 
-#pygame.display.set_caption('Dinosaur game') 
-#screen.fill(background_colour) 
-#pygame.display.flip() 
-
-#running = True  
-#while running: 
-#    for event in pygame.event.get():      
-#        if event.type == pygame.QUIT: 
-#            running = False
