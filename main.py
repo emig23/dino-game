@@ -18,8 +18,17 @@ class Game:
                 if event.type == pygame.QUIT:
                     pygame.quit()
                     sys.exit()
+                elif event.type == pygame.KEYDOWN:
+                    if event.key == pygame.K_d:
+                        self.dinosaur.move_right()
+                    elif event.key == pygame.K_a:
+                        self.dinosaur.move_left()
+                    elif event.key == pygame.K_w:
+                        self.dinosaur.move_up()
+                    elif event.key == pygame.K_s:
+                        self.dinosaur.move_down()
 
-            self.screen.fill('black')
+            self.screen.fill('red')
             self.dinosaur.blitme()
             
             pygame.display.update()
