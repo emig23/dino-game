@@ -25,9 +25,9 @@ class Game:
                     elif event.key == pygame.K_a:
                         self.dinosaur.moving_left = True
                     elif event.key == pygame.K_w:
-                        self.dinosaur.moving_up = True
-                    elif event.key == pygame.K_s:
                         self.dinosaur.moving_down = True
+                    elif event.key == pygame.K_s:
+                        self.dinosaur.moving_up = True
 
                 # Keyup events
                 elif event.type == pygame.KEYUP:
@@ -36,9 +36,9 @@ class Game:
                     elif event.key == pygame.K_a:
                         self.dinosaur.moving_left = False
                     elif event.key == pygame.K_w:
-                        self.dinosaur.moving_up = False
-                    elif event.key == pygame.K_s:
                         self.dinosaur.moving_down = False
+                    elif event.key == pygame.K_s:
+                        self.dinosaur.moving_up = False
 
             self.dinosaur.movement()
             self.screen.fill('red')
