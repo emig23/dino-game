@@ -5,7 +5,7 @@ class Dinosaur:
         self.screen = dino_game.screen
         self.screen_rect = dino_game.screen.get_rect()
 
-        self.image = pygame.image.load('images/pixil-frame-0.png')
+        self.image = pygame.image.load('images/OldDinoFacingRight.png')
         self.rect = self.image.get_rect()
         self.rect.center = self.screen_rect.center
 
@@ -26,6 +26,8 @@ class Dinosaur:
             self.rect.y += 10
         if self.moving_down:
             self.rect.y -= 10
+
+
 
 
     
