@@ -1,13 +1,14 @@
 import pygame
 
-color = (50, 50, 50)
+class Dinosaur:
+    def __init__(self, dino_game):
+        self.screen = dino_game.screen
+        self.screen_rect = dino_game.screen.get_rect()
 
-class Dinosaur(pygame.sprite.Sprite):
-    def __init__(self, height, width):
-        super().__init__()
-
-        self.image = pygame.Surface((width, height))
-        self.image.fill(color)
-        pygame.draw.rect(self.image, color, pygame.Rect(0, 0, width, height))
-
+        self.image = pygame.image.load('dino-game/images/Dinosaur.jpg')
         self.rect = self.image.get_rect()
+
+        self.rect.center = self.screen_rect.center
+
+    def blitme(self):
+        self.screen.blit(self.image, self.rect)
