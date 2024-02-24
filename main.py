@@ -1,7 +1,7 @@
 import pygame 
 
-background_colour = (234, 212, 252) 
-screen = pygame.display.set_mode((300, 300)) 
+background_colour = (0, 0, 0) 
+screen = pygame.display.set_mode((1500, 700)) 
 pygame.display.set_caption('Dinosaur game') 
 screen.fill(background_colour) 
 pygame.display.flip() 
