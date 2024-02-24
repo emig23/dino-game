@@ -22,34 +22,22 @@ class Game:
                 elif event.type == pygame.KEYDOWN:
                     if event.key == pygame.K_d:
                         self.dinosaur.moving_right = True
-
-                if event.type == pygame.KEYDOWN:
-                    if event.key == pygame.K_a:
+                    elif event.key == pygame.K_a:
                         self.dinosaur.moving_left = True
-
-                if event.type == pygame.KEYDOWN:
-                    if event.key == pygame.K_w:
+                    elif event.key == pygame.K_w:
                         self.dinosaur.moving_up = True
-
-                if event.type == pygame.KEYDOWN:
-                    if event.key == pygame.K_s:
+                    elif event.key == pygame.K_s:
                         self.dinosaur.moving_down = True
 
                 # Keyup events
-                if event.type == pygame.KEYUP:
+                elif event.type == pygame.KEYUP:
                     if event.key == pygame.K_d:
                         self.dinosaur.moving_right = False
-
-                if event.type == pygame.KEYUP:
-                    if event.type == pygame.K_a:
+                    elif event.key == pygame.K_a:
                         self.dinosaur.moving_left = False
-
-                if event.type == pygame.KEYUP:
-                    if event.type == pygame.K_w:
+                    elif event.key == pygame.K_w:
                         self.dinosaur.moving_up = False
-                    
-                if event.type == pygame.KEYUP:
-                    if event.type == pygame.K_s:
+                    elif event.key == pygame.K_s:
                         self.dinosaur.moving_down = False
 
             self.dinosaur.movement()
