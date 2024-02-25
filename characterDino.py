@@ -2,12 +2,12 @@ import pygame
 from settings import *
 
 class Player(pygame.sprite.Sprite):
-    def __init__(self, pos, group, image_path 
+    def __init__(self, pos, group
                  #obstacle_sprites
                  ):
         super().__init__(group)
 
-        self.image = pygame.image.load(image_path)
+        self.image = pygame.image.load('images/BigBird.png')
         self.rect = self.image.get_rect(center = pos)
         self.hitbox = self.rect.copy().inflate((-126, -70))
 
