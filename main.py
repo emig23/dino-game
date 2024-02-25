@@ -19,6 +19,10 @@ class Game:
         self.starting_menu = True
         self.level = Level()
 
+        self.hank_image = pygame.image.load("images/Hank.png").convert_alpha()
+        self.hank_rect = self.hank_image.get_rect(center=self.screen.get_rect().center)
+
+
     def run(self):
         while True:
             if self.starting_menu:
@@ -47,6 +51,8 @@ class Game:
                         elif button.action == "exit game":
                             pygame.quit()
                             sys.exit()
+                            
+        self.screen.blit(self.hank_image, self.hank_rect)
 
         for button in buttons:
             pygame.draw.rect(self.screen, button.hover_color if button.hovered else button.color, button.rect)
