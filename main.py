@@ -20,9 +20,8 @@ class Game:
         self.starting_menu = True
         self.level = Level()
 
-        self.hank_image = pygame.image.load("images/FinalVolcano.png").convert_alpha()
-        self.hank_rect = self.hank_image.get_rect(center=self.screen.get_rect().center)
-
+        self.main_menu_image = pygame.image.load("images/FinalVolcano.png").convert_alpha()
+        self.main_menu_rect = self.main_menu_image.get_rect(center=self.screen.get_rect().center)
 
     def run(self):
         while True:
@@ -53,7 +52,7 @@ class Game:
                             pygame.quit()
                             sys.exit()
                             
-        self.screen.blit(self.hank_image, self.hank_rect)
+        self.screen.blit(self.main_menu_image, self.main_menu_rect)
 
         for button in buttons:
             pygame.draw.rect(self.screen, button.hover_color if button.hovered else button.color, button.rect)
@@ -68,13 +67,14 @@ class Game:
         self.level.run(dt)
 
         for event in pygame.event.get():
-            if event.type == pygame.QUIT or event.type == pygame.K_q:
+            if event.type == pygame.KEYDOWN and event.key == pygame.K_q:
                 pygame.quit()
                 sys.exit()
 
             # Handle other game events as needed
                 
         # Update other game logic and drawing here; check if in fight mode (fight not included)
+
         if game_fight == False:        
             pygame.display.update()
         else:
@@ -83,3 +83,5 @@ class Game:
 if __name__ == '__main__':
         game = Game()
         game.run()
+
+# https://prod.liveshare.vsengsaas.visualstudio.com/join?6F06A0631E4B9F5A363ADAAEE5F4405C97E6
