@@ -1,4 +1,5 @@
 import pygame
+from win32api import GetSystemMetrics
 
 class Button:
     def __init__(self, text, width, height, color, hover_color, action, screen_info=None):
@@ -25,22 +26,22 @@ class Button:
 # Initialize Pygame video system
 pygame.init()
 
-start_button = Button("Start Game", 200, 50, 'white', (200, 200, 200), "start")
-settings_button = Button("Settings", 200, 50, 'white', (200, 200, 200), "settings")
-exit_button = Button("Exit Game", 200, 50, 'white', (200, 200, 200), "exit game")
-
 # Get screen dimensions
 screen_info = pygame.display.Info()
 
-# Set the rect for each button using screen_info
+# Calculate button positions
+button_spacing = 10
+button_height = 50
+
+start_button = Button("Start Game", 200, button_height, 'white', (200, 200, 200), "start", screen_info)
+settings_button = Button("Settings", 200, button_height, 'white', (200, 200, 200), "settings", screen_info)
+exit_button = Button("Exit Game", 200, button_height, 'white', (200, 200, 200), "exit game", screen_info)
+
 start_button.set_rect_centered(screen_info)
 
-button_spacing = 10
-settings_button.set_rect_centered(screen_info)
-settings_button.rect.centery += start_button.rect.height + button_spacing
-
-exit_button.set_rect_centered(screen_info)
-exit_button.rect.centery += settings_button.rect.height + button_spacing
+settings_button.rect.centery = start_button.rect.centery + button_height + button_spacing
+exit_button.rect.centery = settings_button.rect.centery + button_height + button_spacing
 
 buttons = [start_button, settings_button, exit_button]
+
 
