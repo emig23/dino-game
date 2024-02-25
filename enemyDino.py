@@ -13,7 +13,8 @@ class Enemy(pygame.sprite.Sprite):
             pygame.image.load('images/lizardEnemy.png'),
         ]
         #self.image = pygame.image.load('images/pixil-frame-0_7.png')  # Load enemy image
-        self.image = choice(self.images)
+        #self.image = choice(self.images)
+        self.image = pygame.transform.scale(choice(self.images), (200, 200))
         self.rect = self.image.get_rect(center=pos)
 
     def update(self, dt):
