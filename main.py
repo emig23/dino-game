@@ -1,7 +1,7 @@
 import pygame, sys
 from settings import *
 from characterDino import *
-from startingMenu import buttons
+from startingMenu import *
 from mechanics import *
 import debug as debug
 from level import Level
