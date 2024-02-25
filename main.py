@@ -1,4 +1,4 @@
-import pygame, sys
+import pygame, sys, math
 from settings import *
 from characterDino import *
 from enemyDino import *
@@ -35,10 +35,6 @@ class Game:
         while True:
             if self.starting_menu:
                 self.run_starting_menu()
-            elif self.character_select:
-                self.run_character_select()
-                self.character_select = False
-                self.run_game()
             else:
                 self.run_game()
 
@@ -57,7 +53,7 @@ class Game:
                     if button.hovered:
                         if button.action == "start":
                             self.starting_menu = False
-                            self.run_game()
+                            self.run_character_select()
                         elif button.action == "settings":
                             print("settings")
                         elif button.action == "exit game":
@@ -75,26 +71,44 @@ class Game:
         pygame.display.update()
     
     def run_character_select(self):
-        self.image = pygame.image.load('images/SpeedDino.png')
-        self.rect = self.image.get_rect()
-        self.rect.left = self.rect.left
+        center_circle_radius = 200
+        side_circle_radius = 200
+        circle_spacing = 500
 
-        running = True
-        while running:
+        center_circle_center = (self.screen.get_width() // 2, self.screen.get_height() // 2)
+        left_circle_center = (center_circle_center[0] - circle_spacing, center_circle_center[1])
+        right_circle_center = (center_circle_center[0] + circle_spacing, center_circle_center[1])
+
+        while True:
             for event in pygame.event.get():
                 if event.type == pygame.QUIT:
                     pygame.quit()
                     sys.exit()
+                elif event.type == pygame.MOUSEBUTTONDOWN:
+                    mouse_x, mouse_y = pygame.mouse.get_pos()
 
-                # Handle other events if needed
+                    # Check if the mouse click is within the radius of each circle
+                    if self.is_inside_circle(mouse_x, mouse_y, center_circle_center, center_circle_radius):
+                        print("Clicked center circle!")
+                    elif self.is_inside_circle(mouse_x, mouse_y, left_circle_center, side_circle_radius):
+                        print("Clicked left circle!")
+                    elif self.is_inside_circle(mouse_x, mouse_y, right_circle_center, side_circle_radius):
+                        print("Clicked right circle!")
 
-                if event.type == pygame.MOUSEBUTTONDOWN:
-                    running = False
+            self.screen.fill((0, 0, 0))
 
-            # Draw the image continuously
-            self.screen.blit(self.image, self.rect)
+            # Draw the circles
+            pygame.draw.circle(self.screen, (255, 255, 255), center_circle_center, center_circle_radius)
+            pygame.draw.circle(self.screen, (255, 255, 255), left_circle_center, side_circle_radius)
+            pygame.draw.circle(self.screen, (255, 255, 255), right_circle_center, side_circle_radius)
 
             pygame.display.update()
+            self.clock.tick(60)
+
+
+    def is_inside_circle(self, x, y, circle_center, circle_radius):
+        distance = math.sqrt((x - circle_center[0]) ** 2 + (y - circle_center[1]) ** 2)
+        return distance <= circle_radius
 
     def run_game(self):
         dt = self.clock.tick() / 1000
