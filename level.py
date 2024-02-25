@@ -115,7 +115,7 @@ class Level:
             enemy = Enemy(pos, self.enemy_sprites)
             self.all_sprites.add(enemy)
 
-        self.player = Player((1000, 1000), self.all_sprites)
+        self.player = Player((1000, 1000), self.all_sprites, 'images/BigBird.png')
 
     def run(self, dt):
         self.display_surfaces.fill('black')
