@@ -74,7 +74,54 @@ class Game:
             self.screen.blit(text_surface, text_rect)
         
         pygame.display.update()
-    
+        
+    # This function would've pulled up the attacking menu, but it's not working properly however, the buttons are show up the game 
+    # is not responding to the clicks on the buttons or returning to it after the attack menu is closed instead we just had 
+    # the enemies get defeated when our character touches them    
+    def run_attacking_menu(self):
+        self.game_fight = True
+        #self.enemy.DinoHealth()
+        for event in pygame.event.get():
+            if event.type == pygame.QUIT:
+                pygame.quit()
+                sys.exit()
+
+            elif event.type == pygame.MOUSEMOTION:
+                for button in attackButtons:
+                    button.hovered = button.rect.collidepoint(event.pos)
+
+            elif event.type == pygame.MOUSEBUTTONDOWN:
+                
+                for button in attackButtons:
+                    if button.hovered:
+                        if button.action == "attacka1":
+                            #self.typeatt = self.typeatt.getattack(1)
+                            #self.enemy.changeHealth(self.typeatt)
+                            #self.game_fight = False  
+                            print("Tackle")                    
+                            #return 0
+                        elif button.action == "attackb2":
+                            #self.typeatt = self.typeatt.getattack(2)
+                            #self.enemy.changeHealth(self.typeatt)
+                            print("Bite")
+                            #self.game_fight = False                           
+                            #return 0
+                        elif button.action == "attackc3":
+                            #self.typeatt = self.typeatt.getattack(3)
+                            #self.enemy.changeHealth(self.typeatt)
+                            print("Backhand")
+                            #self.game_fight = False                            
+                            #return 0
+
+            
+        for button in attackButtons:
+            pygame.draw.rect(self.screen, button.hover_color if button.hovered else button.color, button.rect)
+            text_surface = self.font.render(button.text, True, (0,0,0))
+            text_rect = text_surface.get_rect(center = button.rect.center)
+            self.screen.blit(text_surface, text_rect)
+            
+        pygame.display.update()
+        
     def run_character_select(self):
         center_circle_radius = 200
         side_circle_radius = 200
