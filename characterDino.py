@@ -1,4 +1,5 @@
 import pygame
+from settings import *
 
 class Player(pygame.sprite.Sprite):
     def __init__(self, pos, group):
@@ -10,7 +11,7 @@ class Player(pygame.sprite.Sprite):
         #miovement atts
         self.direction = pygame.math.Vector2()
         self.pos = pygame.math.Vector2(self.rect.center)
-        self.speed = 5000
+        self.speed = SPEED
 
     def input(self):
         keys = pygame.key.get_pressed()
