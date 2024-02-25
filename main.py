@@ -214,43 +214,14 @@ class Game:
                 pygame.quit()
                 sys.exit()
             if event.type == pygame.KEYDOWN and event.key == pygame.K_p:
-                if event.type == pygame.MOUSEMOTION:
-                    for button in attackButtons:
-                        button.hovered = button.rect.collidepoint(event.pos)
-                elif event.type == pygame.MOUSEBUTTONDOWN:
-                    for button in attackButtons:
-                        if button.hovered:
-                            if button.action == "attacka1":
-                                print("Tackle")
-                            elif button.action == "attackb2":
-                                print("Bite")
-                            elif button.action == "attackc3":
-                                print("Backhand")   
+                self.run_attacking_menu()  
 
-
-            # Handle other game events as needed
                 
         # Update other game logic and drawing here; check if in fight mode (fight not included)
-
         if self.game_fight == False:        
             pygame.display.update()
         else:
             pass
-           # for event in pygame.event.get():
-            #    if event.type == pygame.MOUSEMOTION:
-             #       for button in buttons:
-              #          button.hovered = button.rect.collidepoint(event.pos)
-
-               # elif event.type == pygame.MOUSEBUTTONDOWN:
-                #    for button in attackButtons:
-                 #       if button.hovered:
-                  #          if button.action == "attack1":
-                   #             print("Tackle")
-                    #        elif button.action == "attack2":
-                     #           print("Bite")
-                      #      elif button.action == "attack3":
-                       #         print("Backhand")   
-                   # self.game_fight = False
                 
 if __name__ == '__main__':
         game = Game()
