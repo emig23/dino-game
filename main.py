@@ -26,8 +26,12 @@ class Game:
         self.main_menu_image = pygame.transform.scale(self.main_menu_image, (self.screen.get_width(), self.screen.get_height()))
         self.main_menu_rect = self.main_menu_image.get_rect(center=self.screen.get_rect().center)
 
+        self.title_image = pygame.image.load("images/title.png").convert_alpha()
+        self.title_image = pygame.transform.scale(self.title_image, (750, 300))
+        self.title_rect = self.title_image.get_rect(midtop=self.screen.get_rect().midtop)
+
         # Music
-        pygame.mixer.music.load('music/MenuMusic.mp3')
+        pygame.mixer.music.load('music/Jurassic Park.mp3')
         pygame.mixer.music.set_volume(0.5)
         pygame.mixer.music.play(-1)
 
@@ -61,6 +65,7 @@ class Game:
                             sys.exit()
                             
         self.screen.blit(self.main_menu_image, self.main_menu_rect)
+        self.screen.blit(self.title_image, self.title_rect)
 
         for button in buttons:
             pygame.draw.rect(self.screen, button.hover_color if button.hovered else button.color, button.rect)
