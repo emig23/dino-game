@@ -12,7 +12,7 @@ class Game:
         pygame.init()
         pygame.mixer.init()
 
-        self.screen = pygame.display.set_mode((0, 0), pygame.FULLSCREEN)
+        self.screen = pygame.display.set_mode((10000, 10000), pygame.FULLSCREEN)
         pygame.display.set_caption('Dino Game')
         self.clock = pygame.time.Clock()
         self.font = pygame.font.Font(None, 36)

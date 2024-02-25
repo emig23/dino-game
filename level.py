@@ -110,7 +110,7 @@ class Level:
                 groups = self.all_sprites)
         self.player = Player((1000, 1000), self.all_sprites)
         
-        enemy_positions = [(2000, 2000), (3000, 3000), (1000, 1000), (3000, 3000), (2000, 2000), (4000, 1000)]  # Example enemy positions
+        enemy_positions = [(2000, 2000), (2700, 3000), (2000, 450), (2400, 3000), (1000, 2000), (2400, 1000), (500, 500)]  # Example enemy positions
         for pos in enemy_positions:
             enemy = Enemy(pos, self.enemy_sprites)
             self.all_sprites.add(enemy)
@@ -118,7 +118,7 @@ class Level:
         #self.player = Player((1000, 1000), self.all_sprites)
 
     def run(self, dt):
-        self.display_surfaces.fill('black')
+        self.display_surfaces.fill('paleturquoise')
         self.all_sprites.custom_draw(self.player)
         self.all_sprites.update(dt)
         self.check_collision()
@@ -145,8 +145,8 @@ class CameraGroup(pygame.sprite.Group):
         self.offset = pygame.math.Vector2()
 
     def custom_draw(self, player):
-        self.offset.x = player.rect.centerx - WIDTH / 1.5
-        self.offset.y = player.rect.centery - HEIGHT / 1.5
+        self.offset.x = player.rect.centerx - WIDTH / 1.4
+        self.offset.y = player.rect.centery - HEIGHT / 1.3
 
         for sprite in self.sprites():
             offset_rect = sprite.rect.copy()
