@@ -10,7 +10,7 @@ class Player(pygame.sprite.Sprite):
         #miovement atts
         self.direction = pygame.math.Vector2()
         self.pos = pygame.math.Vector2(self.rect.center)
-        self.speed = 500    
+        self.speed = 5000
 
     def input(self):
         keys = pygame.key.get_pressed()
