@@ -71,13 +71,23 @@ class Game:
         pygame.display.update()
     
     def run_character_select(self):
+        self.image = pygame.image.load('images/BigBird.png')
+        self.rect = self.image.get_rect()
+        self.screen.blit(self.image, self.rect)
+
         center_circle_radius = 200
         side_circle_radius = 200
         circle_spacing = 500
 
         center_circle_center = (self.screen.get_width() // 2, self.screen.get_height() // 2)
+
+
         left_circle_center = (center_circle_center[0] - circle_spacing, center_circle_center[1])
         right_circle_center = (center_circle_center[0] + circle_spacing, center_circle_center[1])
+
+        font = pygame.font.Font(None, 100)
+        text = font.render("Select Dinosaur", True, (255, 0, 0))
+        text_rect = text.get_rect(center=(self.screen.get_width() // 2, 100))
 
         while True:
             for event in pygame.event.get():
@@ -104,6 +114,8 @@ class Game:
             pygame.draw.circle(self.screen, (255, 255, 255), center_circle_center, center_circle_radius)
             pygame.draw.circle(self.screen, (255, 255, 255), left_circle_center, side_circle_radius)
             pygame.draw.circle(self.screen, (255, 255, 255), right_circle_center, side_circle_radius)
+
+            self.screen.blit(text, text_rect)
 
             pygame.display.update()
             self.clock.tick(60)
