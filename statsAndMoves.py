@@ -1,3 +1,6 @@
+import pygame
+import random
+
 class menuOptions:
     def __init__(self):
         self.attack = 1
