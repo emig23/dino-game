@@ -33,14 +33,14 @@ exit_button = Button("Exit Game", 200, 50, 'white', (200, 200, 200), "exit game"
 screen_info = pygame.display.Info()
 
 # Set the rect for each button using screen_info
-for button in [start_button, settings_button, exit_button]:
-    button.set_rect_centered(screen_info)
+start_button.set_rect_centered(screen_info)
 
 button_spacing = 10
-start_button.set_rect_centered(screen_info)
 settings_button.set_rect_centered(screen_info)
-settings_button.rect.y += start_button.rect.height + button_spacing
+settings_button.rect.centery += start_button.rect.height + button_spacing
+
 exit_button.set_rect_centered(screen_info)
-exit_button.rect.y += start_button.rect.height + settings_button.rect.height + 2 * button_spacing
+exit_button.rect.centery += settings_button.rect.height + button_spacing
 
 buttons = [start_button, settings_button, exit_button]
+
