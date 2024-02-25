@@ -157,6 +157,8 @@ class Game:
         strong_bird_rect = strong_bird_image.get_rect()
         strong_bird_rect.center = right_circle_center
 
+        name_font = pygame.font.Font(None, 40)
+
         while True:
             for event in pygame.event.get():
                 if event.type == pygame.QUIT:
@@ -188,9 +190,14 @@ class Game:
             self.screen.fill((0, 0, 0))
 
             # Draw the circles
-            pygame.draw.circle(self.screen, (255, 255, 255), center_circle_center, center_circle_radius)
-            pygame.draw.circle(self.screen, (255, 255, 255), left_circle_center, side_circle_radius)
-            pygame.draw.circle(self.screen, (255, 255, 255), right_circle_center, side_circle_radius)
+            pygame.draw.circle(self.screen, ('brown'), center_circle_center, center_circle_radius)
+            pygame.draw.circle(self.screen, ('brown'), left_circle_center, side_circle_radius)
+            pygame.draw.circle(self.screen, ('brown'), right_circle_center, side_circle_radius)
+
+            self.screen.blit(name_font.render("Big Bird", True, (255, 0, 0)), (center_circle_center[0] - 50, center_circle_center[1] + center_circle_radius + 10))
+            self.screen.blit(name_font.render("Jakapil 'TOUGH' Kaniukura", True, (255, 0, 0)), (left_circle_center[0]-165, left_circle_center[1] + side_circle_radius + 10))
+            self.screen.blit(name_font.render("Psittacosaurus 'STRONG' Gobiensis", True, (255, 0, 0)), (right_circle_center[0] - 250, right_circle_center[1] + side_circle_radius + 10))
+
 
             self.screen.blit(text, text_rect)  # Draw the text
             self.screen.blit(big_bird_image, big_bird_rect)  # Draw Big Bird
