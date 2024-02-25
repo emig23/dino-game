@@ -2,6 +2,7 @@ import pygame
 from settings import *
 from characterDino import Player
 from sprites import Generic
+from enemyDino import Enemy
 #from pytmx.util_pygame import load_pygame
 
 class Level:
@@ -16,6 +17,7 @@ class Level:
         #seperate groups
         self.all_sprites = CameraGroup()
         self.collision_sprites = pygame.sprite.Group()
+        self.enemy_sprites = pygame.sprite.Group()
 
         #self.create_map()
         self.setup()
@@ -107,6 +109,13 @@ class Level:
                 surf = pygame.image.load('images/map.png').convert_alpha(),
                 groups = self.all_sprites)
         self.player = Player((1000, 1000), self.all_sprites, 'images/BigBird.png')
+        
+        enemy_positions = [(2000, 2000), (3000, 3000), (1000, 1000), (3000, 3000), (2000, 2000), (4000, 1000)]  # Example enemy positions
+        for pos in enemy_positions:
+            enemy = Enemy(pos, self.enemy_sprites)
+            self.all_sprites.add(enemy)
+
+        self.player = Player((1000, 1000), self.all_sprites)
 
     def run(self, dt):
         self.display_surfaces.fill('black')
@@ -121,6 +130,12 @@ class Level:
         for collision in collisions:
             # Example: Stop player movement if colliding with a solid object
             self.player.stop_movement()
+
+        # Check collision between player and enemy sprites
+        enemy_collisions = pygame.sprite.spritecollide(self.player, self.enemy_sprites, True)
+        for enemy in enemy_collisions:
+            enemy.disappear()  # Make the enemy disappear upon collision with the player
+            #self.enemy_sprites.remove(enemy)
 
 
 class CameraGroup(pygame.sprite.Group):

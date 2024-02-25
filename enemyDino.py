@@ -1,15 +1,24 @@
 import pygame
-import statsAndMoves
-import random
+from random import choice  # Import the choice function to select a random image
+from settings import *
 
-class Dinosaur:
-    def __init__(self, dino_game):
-        self.screen = dino_game.screen
-        self.screen_rect = dino_game.screen.get_rect()
+class Enemy(pygame.sprite.Sprite):
+    def __init__(self, pos, group):
+        super().__init__(group)
 
-        self.image = pygame.image.load('images/Dinosaur.jpg')
-        self.rect = self.image.get_rect()
 
-        self.rect.center = self.screen_rect.center
-    
-        
+        self.images = [
+            pygame.image.load('images/ladybugEnemy.png'),
+            pygame.image.load('images/trikeEnemy.png'),
+            pygame.image.load('images/lizardEnemy.png'),
+        ]
+        #self.image = pygame.image.load('images/pixil-frame-0_7.png')  # Load enemy image
+        self.image = choice(self.images)
+        self.rect = self.image.get_rect(center=pos)
+
+    def update(self, dt):
+        # You can add any specific behavior for the enemy here, such as animation, movement, etc.
+        pass
+
+    def disappear(self):
+        self.kill()  # Remove the enemy from the sprite group when it collides with the player
