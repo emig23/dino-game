@@ -108,14 +108,14 @@ class Level:
         Generic(pos = (0,0),
                 surf = pygame.image.load('images/map.png').convert_alpha(),
                 groups = self.all_sprites)
-        self.player = Player((1000, 1000), self.all_sprites, 'images/BigBird.png')
+        self.player = Player((1000, 1000), self.all_sprites)
         
         enemy_positions = [(2000, 2000), (3000, 3000), (1000, 1000), (3000, 3000), (2000, 2000), (4000, 1000)]  # Example enemy positions
         for pos in enemy_positions:
             enemy = Enemy(pos, self.enemy_sprites)
             self.all_sprites.add(enemy)
 
-        self.player = Player((1000, 1000), self.all_sprites)
+        #self.player = Player((1000, 1000), self.all_sprites)
 
     def run(self, dt):
         self.display_surfaces.fill('black')
