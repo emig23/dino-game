@@ -20,7 +20,7 @@ class Game:
         self.starting_menu = True
         self.level = Level()
 
-        self.hank_image = pygame.image.load("images/Hank.png").convert_alpha()
+        self.hank_image = pygame.image.load("images/FinalVolcano.png").convert_alpha()
         self.hank_rect = self.hank_image.get_rect(center=self.screen.get_rect().center)
 
 
