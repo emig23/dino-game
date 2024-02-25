@@ -39,42 +39,11 @@ class Game:
                     if event.key == pygame.K_q:
                         pygame.quit()
                         sys.exit()
-
-                    # elif event.key == pygame.K_d:
-                    #     self.dinosaur.moving_right = True
-                    # elif event.key == pygame.K_a:
-                    #     self.dinosaur.moving_left = True
-                    # elif event.key == pygame.K_w:
-                    #     self.dinosaur.moving_down = True
-                    # elif event.key == pygame.K_s:
-                    #     self.dinosaur.moving_up = True
-
-            #self.dinosaur.movement()
-            #self.dinosaur.blitme()
-                # # Keyup events
-                # elif event.type == pygame.KEYUP:
-                #     if event.key == pygame.K_d:
-                #         self.dinosaur.moving_right = False
-                #     elif event.key == pygame.K_a:
-                #         self.dinosaur.moving_left = False
-                #     elif event.key == pygame.K_w:
-                #         self.dinosaur.moving_down = False
-                #     elif event.key == pygame.K_s:
-                #         self.dinosaur.moving_up = False
-
-            #self.dinosaur.movement()
-            #self.screen.fill('red')
-            #self.dinosaur.blitme()
-            
             
             for event in pygame.event.get():
                 if event.type == pygame.QUIT:
                     pygame.quit()
                     sys.exit()
-            
-            #self.dinosaur.movement()
-            #self.screen.fill('red')
-            #self.dinosaur.blitme()
             
             if button1.draw(self.screen):
                 print("Hello")
