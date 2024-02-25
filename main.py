@@ -71,23 +71,32 @@ class Game:
         pygame.display.update()
     
     def run_character_select(self):
-        self.image = pygame.image.load('images/BigBird.png')
-        self.rect = self.image.get_rect()
-        self.screen.blit(self.image, self.rect)
-
         center_circle_radius = 200
         side_circle_radius = 200
         circle_spacing = 500
 
         center_circle_center = (self.screen.get_width() // 2, self.screen.get_height() // 2)
-
-
         left_circle_center = (center_circle_center[0] - circle_spacing, center_circle_center[1])
         right_circle_center = (center_circle_center[0] + circle_spacing, center_circle_center[1])
 
         font = pygame.font.Font(None, 100)
         text = font.render("Select Dinosaur", True, (255, 0, 0))
         text_rect = text.get_rect(center=(self.screen.get_width() // 2, 100))
+
+        # Big Bird
+        big_bird_image = pygame.image.load('images/BigBird.png')
+        big_bird_rect = big_bird_image.get_rect()
+        big_bird_rect.center = center_circle_center
+
+        # Armored bird
+        armored_bird_image = pygame.image.load('images/ArmoredBird.png')
+        armored_bird_rect = armored_bird_image.get_rect()
+        armored_bird_rect.center = left_circle_center
+
+        # Strong bird
+        strong_bird_image = pygame.image.load('images/AttackBird.png')
+        strong_bird_rect = strong_bird_image.get_rect()
+        strong_bird_rect.center = right_circle_center
 
         while True:
             for event in pygame.event.get():
@@ -99,13 +108,13 @@ class Game:
 
                     # Check if the mouse click is within the radius of each circle
                     if self.is_inside_circle(mouse_x, mouse_y, center_circle_center, center_circle_radius):
-                        print("Picked x")
+                        print("Picked Big Bird")
                         self.run()
                     elif self.is_inside_circle(mouse_x, mouse_y, left_circle_center, side_circle_radius):
-                        print("Picked y")
+                        print("Picked Armored Bird")
                         self.run()
                     elif self.is_inside_circle(mouse_x, mouse_y, right_circle_center, side_circle_radius):
-                        print("Picked z")
+                        print("Picked Strong Bird")
                         self.run()
 
             self.screen.fill((0, 0, 0))
@@ -115,10 +124,15 @@ class Game:
             pygame.draw.circle(self.screen, (255, 255, 255), left_circle_center, side_circle_radius)
             pygame.draw.circle(self.screen, (255, 255, 255), right_circle_center, side_circle_radius)
 
-            self.screen.blit(text, text_rect)
+            self.screen.blit(text, text_rect)  # Draw the text
+            self.screen.blit(big_bird_image, big_bird_rect)  # Draw Big Bird
+            self.screen.blit(armored_bird_image, armored_bird_rect)  # Draw Armored Bird
+            self.screen.blit(strong_bird_image, strong_bird_rect)  # Draw Strong Bird
 
             pygame.display.update()
             self.clock.tick(60)
+
+
 
 
     def is_inside_circle(self, x, y, circle_center, circle_radius):
