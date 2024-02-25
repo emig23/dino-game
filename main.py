@@ -106,7 +106,7 @@ class Game:
                 sys.exit()
             if event.type == pygame.KEYDOWN and event.key == pygame.K_p:
                 if event.type == pygame.MOUSEMOTION:
-                    for button in attackbuttons:
+                    for button in attackButtons:
                         button.hovered = button.rect.collidepoint(event.pos)
                 elif event.type == pygame.MOUSEBUTTONDOWN:
                     for button in attackButtons:
@@ -148,4 +148,4 @@ if __name__ == '__main__':
         game.run()
         pygame.mixer.music.stop()
         pygame.quit()
-        sys.exit()
+        sys.exit() 
