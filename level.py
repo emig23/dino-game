@@ -106,7 +106,7 @@ class Level:
         Generic(pos = (0,0),
                 surf = pygame.image.load('images/map.png').convert_alpha(),
                 groups = self.all_sprites)
-        self.player = Player((1000, 1000), self.all_sprites)
+        self.player = Player((1000, 1000), self.all_sprites, 'images/BigBird.png')
 
     def run(self, dt):
         self.display_surfaces.fill('black')
