@@ -2,7 +2,7 @@ WIDTH = 1280
 HEIGHT = 720
 FPS = 60
 TILESIZE = 64
-SPEED = 1000
+SPEED = 370
 
 WORLD_MAP = [
 ['x','x','x','x','x','x','x','x','x','x','x','x','x','x','x','x','x','x','x','x'],
