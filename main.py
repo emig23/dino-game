@@ -89,11 +89,14 @@ class Game:
 
                     # Check if the mouse click is within the radius of each circle
                     if self.is_inside_circle(mouse_x, mouse_y, center_circle_center, center_circle_radius):
-                        print("Clicked center circle!")
+                        print("Picked x")
+                        self.run()
                     elif self.is_inside_circle(mouse_x, mouse_y, left_circle_center, side_circle_radius):
-                        print("Clicked left circle!")
+                        print("Picked y")
+                        self.run()
                     elif self.is_inside_circle(mouse_x, mouse_y, right_circle_center, side_circle_radius):
-                        print("Clicked right circle!")
+                        print("Picked z")
+                        self.run()
 
             self.screen.fill((0, 0, 0))
 
