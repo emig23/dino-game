@@ -55,7 +55,6 @@ class Game:
             self.screen.blit(text_surface, text_rect)
         
         pygame.display.update()
-        self.clock.tick(FPS)
 
     def run_game(self):
         dt = self.clock.tick() / 1000
@@ -70,9 +69,7 @@ class Game:
                 
         # Update other game logic and drawing here
                 
-        pygame.display.update()
-        self.clock.tick(FPS)
-            
+        pygame.display.update()            
 
 if __name__ == '__main__':
         game = Game()
