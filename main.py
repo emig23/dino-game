@@ -1,6 +1,7 @@
 import pygame, sys
 from settings import *
 from characterDino import *
+from enemyDino import *
 from startingMenu import *
 from mechanics import *
 from statsAndMoves import *
@@ -21,6 +22,7 @@ class Game:
         self.level = Level()
 
         self.main_menu_image = pygame.image.load("images/FinalVolcano.png").convert_alpha()
+        self.main_menu_image = pygame.transform.scale(self.main_menu_image, (self.screen.get_width(), self.screen.get_height()))
         self.main_menu_rect = self.main_menu_image.get_rect(center=self.screen.get_rect().center)
 
     def run(self):
@@ -83,5 +85,3 @@ class Game:
 if __name__ == '__main__':
         game = Game()
         game.run()
-
-# https://prod.liveshare.vsengsaas.visualstudio.com/join?6F06A0631E4B9F5A363ADAAEE5F4405C97E6
