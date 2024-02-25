@@ -1,5 +1,4 @@
 import pygame
-import mechanics
 import statsAndMoves
 import random
 
