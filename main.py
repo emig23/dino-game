@@ -2,6 +2,7 @@ import pygame, sys
 from settings import *
 from characterDino import *
 import debug as debug
+import mechanics
 
 class Game:
     def __init__(self): 
@@ -12,11 +13,21 @@ class Game:
         self.dinosaur = Dinosaur(self)
 
     def run(self):
+        #load buttons
+        button1 = pygame.image.load('images/Testing Block.png')
+        button2 = pygame.image.load('images/Testing Block.png')
+            
+        #making button instances
+        button1 = mechanics.button(100, 100, button1, 1)
+        button2 = mechanics.button(100, 200, button2, 1)
+        
         while True:
-            for event in pygame.event.get():
-                if event.type == pygame.QUIT:
-                    pygame.quit()
-                    sys.exit()
+            self.screen.fill('red')
+            
+            if button1.draw(self.screen):
+                print("Hello")
+            if button2.draw(self.screen):
+                print("Help me!")
 
                 # Keydown events
                 if event.type == pygame.KEYDOWN:
@@ -44,11 +55,15 @@ class Game:
                         self.dinosaur.moving_up = False
 
             self.dinosaur.movement()
-            self.screen.fill('red')
             self.dinosaur.blitme()
             
             pygame.display.update()
             self.clock.tick(FPS)
+            
+            for event in pygame.event.get():
+                if event.type == pygame.QUIT:
+                    pygame.quit()
+                    sys.exit()
 
 if __name__ == '__main__':
         game = Game()

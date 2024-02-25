@@ -1,4 +1,7 @@
 import pygame
+import mechanics
+import statsAndMoves
+import random
 
 class Dinosaur:
     def __init__(self, dino_game):

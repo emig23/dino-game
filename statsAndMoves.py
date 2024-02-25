@@ -1,5 +1,5 @@
 import pygame
-import random
+import mechanics
 
 class menuOptions:
     def __init__(self):

@@ -9,7 +9,7 @@ class button:
         self.rect.topleft = (x, y)
         self.clicked = False
         
-    def draw(self):
+    def draw(self, surface):
         action = False
         
         pos = pygame.mouse.get_pos()
@@ -22,5 +22,5 @@ class button:
         if pygame.mouse.get_pressed()[0] == 0:
             self.clicked = False
             
-        screen.blit(self.image, (self.rect.x, self.rect.y))
+        surface.blit(self.image, (self.rect.x, self.rect.y))
         return action
