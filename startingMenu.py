@@ -1,5 +1,4 @@
 import pygame
-from win32api import GetSystemMetrics
 
 class Button:
     def __init__(self, text, width, height, color, hover_color, action, screen_info=None):
@@ -33,9 +32,9 @@ screen_info = pygame.display.Info()
 button_spacing = 10
 button_height = 50
 
-start_button = Button("Start Game", 200, button_height, 'white', (200, 200, 200), "start", screen_info)
-settings_button = Button("Settings", 200, button_height, 'white', (200, 200, 200), "settings", screen_info)
-exit_button = Button("Exit Game", 200, button_height, 'white', (200, 200, 200), "exit game", screen_info)
+start_button = Button("Start Game", 600, button_height, 'brown', (200, 200, 200), "start", screen_info)
+settings_button = Button("Settings", 600, button_height, 'brown', (200, 200, 200), "settings", screen_info)
+exit_button = Button("Exit Game", 600, button_height, 'brown', (200, 200, 200), "exit game", screen_info)
 
 start_button.set_rect_centered(screen_info)
 
