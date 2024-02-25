@@ -5,6 +5,8 @@ import debug as debug
 import mechanics
 from level import Level
 
+game_fight = False
+
 class Game:
     def __init__(self): 
         pygame.init()
@@ -18,18 +20,19 @@ class Game:
         #load buttons
         button1 = pygame.image.load('images/Testing Block.png')
         button2 = pygame.image.load('images/Testing Block.png')
+        
             
         #making button instances
         button1 = mechanics.button(100, 100, button1, 1)
         button2 = mechanics.button(100, 200, button2, 1)
         
+        
         while True:
-            self.screen.fill('red')
             
-            if button1.draw(self.screen):
-                print("Hello")
-            if button2.draw(self.screen):
-                print("Help me!")
+            for event in pygame.event.get():
+                if event.type == pygame.QUIT:
+                    pygame.quit()
+                    sys.exit()
 
                 # Keydown events
                 if event.type == pygame.KEYDOWN:
@@ -63,17 +66,26 @@ class Game:
             #self.screen.fill('red')
             #self.dinosaur.blitme()
             
-
-            dt = self.clock.tick() / 1000
-            self.level.run(dt)
-            pygame.display.update()
-            self.clock.tick(FPS)
             
             for event in pygame.event.get():
                 if event.type == pygame.QUIT:
                     pygame.quit()
                     sys.exit()
-            #self.clock.tick(FPS)
+            
+            #self.dinosaur.movement()
+            #self.screen.fill('red')
+            #self.dinosaur.blitme()
+            
+            if button1.draw(self.screen):
+                print("Hello")
+            if button2.draw(self.screen):
+                pygame.quit()
+                sys.exit()
+            
+            dt = self.clock.tick() / 1000
+            self.level.run(dt)
+            pygame.display.update()
+            self.clock.tick(FPS)
 
 if __name__ == '__main__':
         game = Game()
