@@ -3,6 +3,7 @@ from settings import *
 from characterDino import *
 from startingMenu import *
 from mechanics import *
+from statsAndMoves import *
 import debug as debug
 from level import Level
 
@@ -73,9 +74,11 @@ class Game:
 
             # Handle other game events as needed
                 
-        # Update other game logic and drawing here
-                
-        pygame.display.update()            
+        # Update other game logic and drawing here; check if in fight mode (fight not included)
+        if game_fight == False:        
+            pygame.display.update()
+        else:
+            pass              
 
 if __name__ == '__main__':
         game = Game()
