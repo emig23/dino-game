@@ -22,10 +22,7 @@ class Button:
         # Calculate x-coordinate for centering the button
         self.rect = pygame.Rect(center_x - (self.width // 2), center_y - (self.height // 2), self.width, self.height)
 
-# Initialize Pygame video system
 pygame.init()
-
-# Get screen dimensions
 screen_info = pygame.display.Info()
 
 # Calculate button positions
@@ -36,11 +33,16 @@ start_button = Button("Start Game", 600, button_height, 'brown', (200, 200, 200)
 settings_button = Button("Settings", 600, button_height, 'brown', (200, 200, 200), "settings", screen_info)
 exit_button = Button("Exit Game", 600, button_height, 'brown', (200, 200, 200), "exit game", screen_info)
 
+
 start_button.set_rect_centered(screen_info)
 
-settings_button.rect.centery = start_button.rect.centery + button_height + button_spacing
-exit_button.rect.centery = settings_button.rect.centery + button_height + button_spacing
+exit_button.rect.centery = screen_info.current_h - button_height - button_spacing
 
+# Position the settings button above the exit button
+settings_button.rect.centery = exit_button.rect.centery - button_height - button_spacing
+
+# Position the start button above the settings button
+start_button.rect.centery = settings_button.rect.centery - button_height - button_spacing
 buttons = [start_button, settings_button, exit_button]
 
 
