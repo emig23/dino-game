@@ -40,7 +40,6 @@ class Game:
                 for button in buttons:
                     if button.hovered:
                         if button.action == "start":
-                            print("start game")
                             self.starting_menu = False
                             self.run_game()
                         elif button.action == "settings":
@@ -63,7 +62,7 @@ class Game:
         self.level.run(dt)
 
         for event in pygame.event.get():
-            if event.type == pygame.QUIT:
+            if event.type == pygame.QUIT or event.type == pygame.K_q:
                 pygame.quit()
                 sys.exit()
 
