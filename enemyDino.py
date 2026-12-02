@@ -7,11 +7,13 @@ class Enemy(pygame.sprite.Sprite):
 
 
         self.images = [
-            pygame.image.load('images/ladybugEnemy.png'),
-            pygame.image.load('images/trikeEnemy.png'),
-            pygame.image.load('images/lizardEnemy.png'),
+            'images/ladybugEnemy.png',
+            'images/trikeEnemy.png',
+            'images/lizardEnemy.png',
         ]
-        self.image = pygame.transform.scale(choice(self.images), (200, 200))
+        # Kept so the battle knows which enemy this is
+        self.image_path = choice(self.images)
+        self.image = pygame.transform.scale(pygame.image.load(self.image_path), (200, 200))
         self.rect = self.image.get_rect(center=pos)
 
     def update(self, dt):
@@ -19,4 +21,4 @@ class Enemy(pygame.sprite.Sprite):
         pass
 
     def disappear(self):
-        self.kill()  # Remove the enemy from the sprite group when it collides with the player
+        self.kill()  # Remove the enemy from the sprite group when the player beats it

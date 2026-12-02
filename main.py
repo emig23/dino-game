@@ -2,6 +2,8 @@ import pygame, sys, math
 from settings import *
 from startingMenu import *
 from level import Level
+from pause import PauseMenu
+import music
 
 class Game:
     def __init__(self): 
@@ -15,9 +17,11 @@ class Game:
         self.font = pygame.font.Font(None, 36)
 
         self.starting_menu = True
-        self.game_fight = False
         # Built after the player picks a dino
         self.level = None
+        self.pause_menu = PauseMenu()
+        self.paused = False
+        self.paused_at = 0
 
         self.main_menu_image = pygame.image.load("images/FinalVolcano.png").convert_alpha()
         self.main_menu_image = pygame.transform.scale(self.main_menu_image, (self.screen.get_width(), self.screen.get_height()))
@@ -28,9 +32,7 @@ class Game:
         self.title_rect = self.title_image.get_rect(midtop=self.screen.get_rect().midtop)
 
         # Music
-        pygame.mixer.music.load('music/Jurassic Park.mp3')
-        pygame.mixer.music.set_volume(0.5)
-        pygame.mixer.music.play(-1)
+        music.play(music.MAIN_MUSIC)
 
     def run(self):
         while True:
@@ -73,53 +75,6 @@ class Game:
         
         pygame.display.update()
         self.clock.tick(FPS)
-        
-    # This function would've pulled up the attacking menu, but it's not working properly however, the buttons are show up the game 
-    # is not responding to the clicks on the buttons or returning to it after the attack menu is closed instead we just had 
-    # the enemies get defeated when our character touches them    
-    def run_attacking_menu(self):
-        self.game_fight = True
-        #self.enemy.DinoHealth()
-        for event in pygame.event.get():
-            if event.type == pygame.QUIT or (event.type == pygame.KEYDOWN and event.key == pygame.K_ESCAPE):
-                pygame.quit()
-                sys.exit()
-
-            elif event.type == pygame.MOUSEMOTION:
-                for button in attackButtons:
-                    button.hovered = button.rect.collidepoint(event.pos)
-
-            elif event.type == pygame.MOUSEBUTTONDOWN:
-                
-                for button in attackButtons:
-                    if button.hovered:
-                        if button.action == "attacka1":
-                            #self.typeatt = self.typeatt.getattack(1)
-                            #self.enemy.changeHealth(self.typeatt)
-                            #self.game_fight = False  
-                            print("Tackle")                    
-                            #return 0
-                        elif button.action == "attackb2":
-                            #self.typeatt = self.typeatt.getattack(2)
-                            #self.enemy.changeHealth(self.typeatt)
-                            print("Bite")
-                            #self.game_fight = False                           
-                            #return 0
-                        elif button.action == "attackc3":
-                            #self.typeatt = self.typeatt.getattack(3)
-                            #self.enemy.changeHealth(self.typeatt)
-                            print("Backhand")
-                            #self.game_fight = False                            
-                            #return 0
-
-            
-        for button in attackButtons:
-            pygame.draw.rect(self.screen, button.hover_color if button.hovered else button.color, button.rect)
-            text_surface = self.font.render(button.text, True, (0,0,0))
-            text_rect = text_surface.get_rect(center = button.rect.center)
-            self.screen.blit(text_surface, text_rect)
-            
-        pygame.display.update()
         
     def run_character_select(self):
         center_circle_radius = 200
@@ -203,21 +158,52 @@ class Game:
 
     def run_game(self):
         dt = self.clock.tick(FPS) / 1000
+        if self.paused:
+            self.run_pause_menu()
+            return
+
         self.level.run(dt)
+        if not self.level.is_finished():
+            self.pause_menu.draw_pause_button()
 
         for event in pygame.event.get():
-            if event.type == pygame.QUIT or (event.type == pygame.KEYDOWN and event.key in (pygame.K_q, pygame.K_ESCAPE)):
+            if event.type == pygame.QUIT or (event.type == pygame.KEYDOWN and event.key == pygame.K_q):
                 pygame.quit()
                 sys.exit()
-            if event.type == pygame.KEYDOWN and event.key == pygame.K_p:
-                self.run_attacking_menu()  
+            pressed_escape = event.type == pygame.KEYDOWN and event.key == pygame.K_ESCAPE
+            if pressed_escape or (not self.level.is_finished() and self.pause_menu.pause_clicked(event)):
+                self.pause_menu.open()
+                self.paused = True
+                self.paused_at = pygame.time.get_ticks()
+                break
+            # Clicks and keys for the battle and win screens
+            if self.level.handle_event(event) in ('lost', 'finished'):
+                # Game over or all enemies beaten: start again from the main menu
+                self.level = None
+                self.starting_menu = True
+                for button in buttons:
+                    button.hovered = False
+                return
 
-                
-        # Update other game logic and drawing here; check if in fight mode (fight not included)
-        if self.game_fight == False:        
-            pygame.display.update()
-        else:
-            pass
+        pygame.display.update()
+
+    def run_pause_menu(self):
+        for event in pygame.event.get():
+            if event.type == pygame.QUIT:
+                pygame.quit()
+                sys.exit()
+            action = self.pause_menu.handle_event(event)
+            if action == 'exit':
+                pygame.quit()
+                sys.exit()
+            if action == 'resume':
+                self.paused = False
+                if self.level.battle_screen:
+                    self.level.battle_screen.shift_timers(pygame.time.get_ticks() - self.paused_at)
+                return
+
+        self.pause_menu.draw()
+        pygame.display.update()
                 
 if __name__ == '__main__':
         game = Game()

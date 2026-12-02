@@ -8,6 +8,12 @@ class Player(pygame.sprite.Sprite):
         super().__init__(group)
 
         self.image = pygame.image.load(image_path)
+        # Both directions, so the sprite can turn while walking
+        flipped = pygame.transform.flip(self.image, True, False)
+        if image_path in FACES_LEFT:
+            self.left_image, self.right_image = self.image, flipped
+        else:
+            self.left_image, self.right_image = flipped, self.image
         self.rect = self.image.get_rect(center = pos)
         self.hitbox = self.rect.copy().inflate((-40, -40))
         self.collision_sprites = collision_sprites
@@ -53,6 +59,12 @@ class Player(pygame.sprite.Sprite):
                     self.rect.centery = self.hitbox.centery
                     self.pos.y = self.hitbox.centery
 
+    def face_direction(self):
+        if self.direction.x > 0:
+            self.image = self.right_image
+        elif self.direction.x < 0:
+            self.image = self.left_image
+
             
     def move(self,dt):
 
@@ -73,4 +85,5 @@ class Player(pygame.sprite.Sprite):
         
     def update(self, dt):
        self.input()
+       self.face_direction()
        self.move(dt)

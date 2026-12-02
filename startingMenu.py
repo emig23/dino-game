@@ -37,14 +37,3 @@ settings_button.rect.centery = exit_button.rect.centery - button_height - button
 
 start_button.rect.centery = settings_button.rect.centery - button_height - button_spacing
 buttons = [start_button, settings_button, exit_button]
-
-attack1 = Button("Tackle", 100, button_height, 'brown', (200, 200, 200), "attacka1", screen_info)
-attack2 = Button("Bite", 100, button_height, 'brown', (200, 200, 200), "attackb2", screen_info)
-attack3 = Button("BackHand", 100, button_height, 'brown', (200, 200, 200), "attackc3", screen_info)
-
-attack3.rect.centery = screen_info.current_h - button_height - button_spacing
-attack2.rect.centery = attack3.rect.centery - button_height - button_spacing
-
-attack1.rect.centery = attack2.rect.centery - button_height - button_spacing
-
-attackButtons = [attack1, attack2, attack3]
