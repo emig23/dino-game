@@ -1,10 +1,6 @@
 import pygame, sys, math
 from settings import *
-from characterDino import *
-from enemyDino import *
 from startingMenu import *
-from statsAndMoves import *
-import debug as debug
 from level import Level
 
 class Game:
@@ -12,21 +8,22 @@ class Game:
         pygame.init()
         pygame.mixer.init()
 
-        self.screen = pygame.display.set_mode((10000, 10000), pygame.FULLSCREEN)
+        # (0, 0) uses the monitor's real resolution
+        self.screen = pygame.display.set_mode((0, 0), pygame.FULLSCREEN)
         pygame.display.set_caption('Dino Game')
         self.clock = pygame.time.Clock()
         self.font = pygame.font.Font(None, 36)
 
         self.starting_menu = True
         self.game_fight = False
-        self.character_select = False
-        self.level = Level()
+        # Built after the player picks a dino
+        self.level = None
 
         self.main_menu_image = pygame.image.load("images/FinalVolcano.png").convert_alpha()
         self.main_menu_image = pygame.transform.scale(self.main_menu_image, (self.screen.get_width(), self.screen.get_height()))
         self.main_menu_rect = self.main_menu_image.get_rect(center=self.screen.get_rect().center)
 
-        self.title_image = pygame.image.load("images/title.png").convert_alpha()
+        self.title_image = pygame.image.load("images/Title.png").convert_alpha()
         self.title_image = pygame.transform.scale(self.title_image, (750, 300))
         self.title_rect = self.title_image.get_rect(midtop=self.screen.get_rect().midtop)
 
@@ -44,7 +41,7 @@ class Game:
 
     def run_starting_menu(self):
         for event in pygame.event.get():
-            if event.type == pygame.QUIT:
+            if event.type == pygame.QUIT or (event.type == pygame.KEYDOWN and event.key == pygame.K_ESCAPE):
                 pygame.quit()
                 sys.exit()
 
@@ -58,6 +55,7 @@ class Game:
                         if button.action == "start":
                             self.starting_menu = False
                             self.run_character_select()
+                            return
                         elif button.action == "settings":
                             print("settings")
                         elif button.action == "exit game":
@@ -74,6 +72,7 @@ class Game:
             self.screen.blit(text_surface, text_rect)
         
         pygame.display.update()
+        self.clock.tick(FPS)
         
     # This function would've pulled up the attacking menu, but it's not working properly however, the buttons are show up the game 
     # is not responding to the clicks on the buttons or returning to it after the attack menu is closed instead we just had 
@@ -82,7 +81,7 @@ class Game:
         self.game_fight = True
         #self.enemy.DinoHealth()
         for event in pygame.event.get():
-            if event.type == pygame.QUIT:
+            if event.type == pygame.QUIT or (event.type == pygame.KEYDOWN and event.key == pygame.K_ESCAPE):
                 pygame.quit()
                 sys.exit()
 
@@ -135,13 +134,6 @@ class Game:
         text = font.render("Select Dinosaur", True, (255, 0, 0))
         text_rect = text.get_rect(center=(self.screen.get_width() // 2, 100))
 
-        # Initialize initial_position
-        initial_position = None
-
-        # Initialize selected_bird outside the loop
-        selected_bird = None
-        player_group = pygame.sprite.Group()  # Initialize player_group outside the loop
-
         # Move these declarations outside the loop
         big_bird_image = pygame.image.load('images/BigBird.png')
         armored_bird_image = pygame.image.load('images/ArmoredBird.png')
@@ -161,7 +153,7 @@ class Game:
 
         while True:
             for event in pygame.event.get():
-                if event.type == pygame.QUIT:
+                if event.type == pygame.QUIT or (event.type == pygame.KEYDOWN and event.key == pygame.K_ESCAPE):
                     pygame.quit()
                     sys.exit()
                 elif event.type == pygame.MOUSEBUTTONDOWN:
@@ -171,21 +163,18 @@ class Game:
                     if self.is_inside_circle(mouse_x, mouse_y, center_circle_center, center_circle_radius):
                         selected_bird = 'images/BigBird.png'
                         print("Picked Big Bird")
-                        initial_position = big_bird_rect.center  # Set initial_position
-                        self.run()
+                        self.level = Level(selected_bird)
+                        return
                     elif self.is_inside_circle(mouse_x, mouse_y, left_circle_center, side_circle_radius):
                         selected_bird = 'images/ArmoredBird.png'
                         print("Picked Armored Bird")
-                        initial_position = armored_bird_rect.center  # Set initial_position
-                        self.run()
+                        self.level = Level(selected_bird)
+                        return
                     elif self.is_inside_circle(mouse_x, mouse_y, right_circle_center, side_circle_radius):
                         selected_bird = 'images/AttackBird.png'
                         print("Picked Strong Bird")
-                        initial_position = strong_bird_rect.center  # Set initial_position
-                        self.run()
-
-            if selected_bird:
-                player = Player(initial_position, player_group, selected_bird)
+                        self.level = Level(selected_bird)
+                        return
 
             self.screen.fill((0, 0, 0))
 
@@ -213,11 +202,11 @@ class Game:
         return distance <= circle_radius
 
     def run_game(self):
-        dt = self.clock.tick() / 1000
+        dt = self.clock.tick(FPS) / 1000
         self.level.run(dt)
 
         for event in pygame.event.get():
-            if event.type == pygame.KEYDOWN and event.key == pygame.K_q:
+            if event.type == pygame.QUIT or (event.type == pygame.KEYDOWN and event.key in (pygame.K_q, pygame.K_ESCAPE)):
                 pygame.quit()
                 sys.exit()
             if event.type == pygame.KEYDOWN and event.key == pygame.K_p:
@@ -235,4 +224,4 @@ if __name__ == '__main__':
         game.run()
         pygame.mixer.music.stop()
         pygame.quit()
-        sys.exit() 
+        sys.exit()

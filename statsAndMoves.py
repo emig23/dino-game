@@ -1,6 +1,3 @@
-import pygame
-from startingMenu import *
-
 class attackMoves:
     def __init__(self):
         self.tackle = -10
@@ -25,9 +22,3 @@ class DinoHealth:
         self.health += amount
     def getHealth(self):
         return self.health
-    
-    
-def attackDino():
-    character = DinoHealth()
-    character.changeHealth(-10)
-

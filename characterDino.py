@@ -2,14 +2,15 @@ import pygame
 from settings import *
 
 class Player(pygame.sprite.Sprite):
-    def __init__(self, pos, group
-                 #obstacle_sprites
+    def __init__(self, pos, group, image_path,
+                 collision_sprites
                  ):
         super().__init__(group)
 
-        self.image = pygame.image.load('images/BigBird.png')
+        self.image = pygame.image.load(image_path)
         self.rect = self.image.get_rect(center = pos)
-        self.hitbox = self.rect.copy().inflate((-126, -70))
+        self.hitbox = self.rect.copy().inflate((-40, -40))
+        self.collision_sprites = collision_sprites
 
         #miovement atts
         self.direction = pygame.math.Vector2()
@@ -33,16 +34,27 @@ class Player(pygame.sprite.Sprite):
         else:
             self.direction.x = 0
 
-    def stop_movement(self):
-        # Move the player back to the previous position before the collision
-        self.rect.center = self.previous_position
-        self.hitbox.center = self.rect.center
-        self.pos = pygame.math.Vector2(self.rect.center)  # Update player position to match rect
+    def collision(self, direction):
+        # Checked one axis at a time so the player slides along walls
+        for sprite in self.collision_sprites:
+            if sprite.rect.colliderect(self.hitbox):
+                if direction == 'horizontal':
+                    if self.direction.x > 0:
+                        self.hitbox.right = sprite.rect.left
+                    if self.direction.x < 0:
+                        self.hitbox.left = sprite.rect.right
+                    self.rect.centerx = self.hitbox.centerx
+                    self.pos.x = self.hitbox.centerx
+                if direction == 'vertical':
+                    if self.direction.y > 0:
+                        self.hitbox.bottom = sprite.rect.top
+                    if self.direction.y < 0:
+                        self.hitbox.top = sprite.rect.bottom
+                    self.rect.centery = self.hitbox.centery
+                    self.pos.y = self.hitbox.centery
 
             
     def move(self,dt):
-
-        self.previous_position = self.rect.center
 
         if self.direction.magnitude() > 0:
             self.direction = self.direction.normalize()
@@ -51,16 +63,14 @@ class Player(pygame.sprite.Sprite):
         self.pos.x += self.direction.x * self.speed * dt
         self.hitbox.centerx = round(self.pos.x)
         self.rect.centerx = self.hitbox.centerx
+        self.collision('horizontal')
         
         #vertical movement
         self.pos.y += self.direction.y * self.speed * dt
         self.hitbox.centery = round(self.pos.y)
         self.rect.centery = self.hitbox.centery
+        self.collision('vertical')
         
     def update(self, dt):
        self.input()
        self.move(dt)
-
-
-
-    
